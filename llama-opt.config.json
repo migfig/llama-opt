@@ -1,0 +1,291 @@
+{
+  "paths": {
+    "models_dir": "/run/media/figo/ultra/models/",
+    "models_cache_file": "./llama-opt.models-cache.json",
+    "reports_dir": "./reports",
+    "llama_server_bin": "/home/figo/code/tools/llama.cpp/build/bin/llama-server"
+  },
+  "defaults": {
+    "host": "127.0.0.1",
+    "port": 18080,
+    "ctx_size": 8192,
+    "max_probes": 8,
+    "timeout_sec": 180,
+    "live_run_timeout_sec": 14400,
+    "goal": "balanced",
+    "format": "both",
+    "verbosity": 1,
+    "seed": 42,
+    "parallel_slots": 1
+  },
+  "ui": {
+    "default_verbosity": 2,
+    "context_options": [
+      2048,
+      4096,
+      8192,
+      16384,
+      32768
+    ],
+    "model_presets": [
+      "Qwen3.6-35B-A3B-UD-Q3_K_XL.gguf",
+      "Qwen3.8-27B-Q4_K_M.gguf",
+      "Qwen3.5-4B-Q8_0.gguf",
+      "Inkling-2-Mini-26B-Q4_K_M.gguf",
+      "Gemma4-12B-Q4_K_M.gguf"
+    ]
+  },
+  "tuning": {
+    "cuda_reserve_mb": 1150,
+    "vram_safety_margin_mb": 1024,
+    "moe_shared_overhead_ratio": 0.14,
+    "fit_target_primary_mb": 1024,
+    "fit_target_tight_mb": 512,
+    "spec_draft_n_max": 3,
+    "spec_draft_p_min": 0.8,
+    "rocm_fallback_vram_mb": 16384,
+    "rocm_fallback_free_mb": 15360,
+    "dry_run_step_eta_sec": 0.35,
+    "live_step_eta_sec": 18,
+    "eval_max_tokens": 2048,
+    "reasoning_budget_balanced": 512,
+    "reasoning_budget_quality": 1024,
+    "reasoning_effort_balanced": "medium",
+    "reasoning_effort_quality": "high",
+    "reasoning_eval_extra_tokens": 1024
+  },
+  "scoring": {
+    "quality_floor": 0.02,
+    "quality_scale": 0.98,
+    "balanced": {
+      "tg": 1,
+      "pp": 0.15,
+      "ttft": 8
+    },
+    "throughput": {
+      "tg": 1.4,
+      "pp": 0.25,
+      "ttft": 0
+    },
+    "latency": {
+      "tg": 0.8,
+      "pp": 0,
+      "ttft": 18
+    },
+    "quality": {
+      "q_mult": 1000,
+      "tg": 0.5,
+      "pp": 0.1
+    }
+  },
+  "auxiliary_discovery": {
+    "subfolders": [
+      ".",
+      "mmproj",
+      "vision",
+      "draft",
+      "drafters",
+      "lora",
+      "loras",
+      "adapters"
+    ],
+    "mmproj_tokens": [
+      "mmproj",
+      "vision-proj",
+      "clip"
+    ],
+    "lora_tokens": [
+      "lora",
+      "adapter"
+    ],
+    "draft_tokens": [
+      "draft",
+      "eagle",
+      "eagle3",
+      "speculator",
+      "medusa"
+    ],
+    "draft_tensor_tokens": [
+      "t2d",
+      "d2t",
+      "midlayer.",
+      "medusa"
+    ],
+    "mtp_tensor_tokens": [
+      ".nextn.",
+      "nextn.",
+      ".mtp.",
+      "_mtp_"
+    ],
+    "mtp_kv_suffixes": [
+      ".nextn_predict_layers",
+      ".mtp_layers",
+      ".num_nextn_predict_layers"
+    ],
+    "draft_max_block_count": 6,
+    "draft_auto_max_mb": 1024,
+    "min_parent_match_score": 10,
+    "generic_tokens": [
+      "gguf",
+      "ud",
+      "instruct",
+      "it",
+      "chat",
+      "thinking",
+      "f16",
+      "bf16",
+      "f32",
+      "q2",
+      "q3",
+      "q4",
+      "q5",
+      "q6",
+      "q8",
+      "iq2",
+      "iq3",
+      "iq4",
+      "xl",
+      "xs",
+      "xxs",
+      "mmproj",
+      "lora",
+      "adapter",
+      "draft",
+      "eagle",
+      "eagle3",
+      "speculator",
+      "medusa",
+      "vision",
+      "proj",
+      "ggml",
+      "ckpt",
+      "weights"
+    ]
+  },
+  "model_catalog_overrides": {
+    "files": {}
+  },
+  "dry_run_profiles": [
+    {
+      "match": [
+        "35b",
+        "a3b"
+      ],
+      "architecture": "qwen35moe",
+      "is_moe": true,
+      "expert_count": 256,
+      "expert_used_count": 8,
+      "block_count": 41,
+      "embedding_length": 2048,
+      "head_count": 16,
+      "head_count_kv": 2,
+      "file_size_mb": 16384,
+      "context_length": 32768,
+      "has_embedded_mtp": true
+    },
+    {
+      "match": [
+        "inkling",
+        "moe"
+      ],
+      "architecture": "deepseek2",
+      "is_moe": true,
+      "expert_count": 128,
+      "expert_used_count": 8,
+      "block_count": 36,
+      "embedding_length": 2048,
+      "head_count": 16,
+      "head_count_kv": 2,
+      "file_size_mb": 14800,
+      "context_length": 32768,
+      "has_embedded_mtp": false
+    },
+    {
+      "match": [
+        "70b",
+        "72b"
+      ],
+      "architecture": "llama",
+      "is_moe": false,
+      "expert_count": 0,
+      "expert_used_count": 0,
+      "block_count": 80,
+      "embedding_length": 8192,
+      "head_count": 64,
+      "head_count_kv": 8,
+      "file_size_mb": 43008,
+      "context_length": 32768,
+      "has_embedded_mtp": false
+    },
+    {
+      "match": [
+        "32b",
+        "34b",
+        "27b",
+        "26b"
+      ],
+      "architecture": "qwen2",
+      "is_moe": false,
+      "expert_count": 0,
+      "expert_used_count": 0,
+      "block_count": 64,
+      "embedding_length": 5120,
+      "head_count": 40,
+      "head_count_kv": 8,
+      "file_size_mb": 17200,
+      "context_length": 32768,
+      "has_embedded_mtp": false
+    },
+    {
+      "match": [
+        "14b",
+        "13b",
+        "12b"
+      ],
+      "architecture": "gemma4",
+      "is_moe": false,
+      "expert_count": 0,
+      "expert_used_count": 0,
+      "block_count": 48,
+      "embedding_length": 5120,
+      "head_count": 40,
+      "head_count_kv": 8,
+      "file_size_mb": 8400,
+      "context_length": 32768,
+      "has_embedded_mtp": false
+    },
+    {
+      "match": [
+        "1.5b",
+        "2b",
+        "3b",
+        "4b",
+        "e2b"
+      ],
+      "architecture": "qwen2",
+      "is_moe": false,
+      "expert_count": 0,
+      "expert_used_count": 0,
+      "block_count": 28,
+      "embedding_length": 2048,
+      "head_count": 16,
+      "head_count_kv": 4,
+      "file_size_mb": 2600,
+      "context_length": 32768,
+      "has_embedded_mtp": false
+    }
+  ],
+  "default_profile": {
+    "architecture": "llama",
+    "is_moe": false,
+    "expert_count": 0,
+    "expert_used_count": 0,
+    "block_count": 32,
+    "embedding_length": 4096,
+    "head_count": 32,
+    "head_count_kv": 8,
+    "file_size_mb": 4680,
+    "context_length": 32768,
+    "has_embedded_mtp": false
+  }
+}

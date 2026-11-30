@@ -1,0 +1,6 @@
+{
+  "name": "llama-opt",
+  "description": "High-speed C++20 CLI optimizer and workbench for tuning llama.cpp llama-server arguments on code generation workloads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
