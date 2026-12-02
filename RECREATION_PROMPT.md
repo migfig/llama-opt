@@ -4,7 +4,6 @@ Copy and paste the prompt below into a coding agent or LLM to recreate the compl
 
 ---
 
-```markdown
 Build a complete full-stack developer application named **`llama-opt`** — a high-speed C++20 CLI optimizer and web workbench for automatically tuning `llama.cpp` `llama-server` arguments for local LLM code-generation workloads.
 
 Do not add any AI assistant/chatbot widgets or mock telemetry to the app. Keep the UI clean, technical, and functional.
@@ -171,4 +170,3 @@ Build a crisp, responsive dark/light-themed workbench (5 top-level sections: **W
 1. Compile `cli/llama-opt` cleanly with zero warnings (`make -C cli -j2`) and pass all unit tests (`make -C cli test`) covering GGUF v3 parsing, MTP/aux discovery, catalog overrides, q-bench ESM sandbox, `--help` deprecation/boundary parsing, arg deduplication & exclusivity, JSON string-content speed extraction safety, MoE VRAM overflow penalties, `--no-*` aux suppression, persistent `llama-opt.log`, checkpointing + `--resume`, and per-probe `cli_args` serialization.
 2. Pass strict TypeScript (`npm run lint` / `tsc --noEmit`) and production Vite build (`npm run build`).
 3. Verify `/api/models`, `/api/reports`, and `/api/cli/run-stream` NDJSON streaming end-to-end against `llama-opt --dry-run`.
-```
